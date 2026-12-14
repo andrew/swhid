@@ -65,7 +65,7 @@ class TestPackageManagers < Minitest::Test
     # Download a small Maven artifact
     # Example: junit-jupiter-api 5.9.0
     # Software Heritage: https://archive.softwareheritage.org/swh:1:cnt:6f4cc94aac293d0c557a1b80cee04e16205cc85c
-    url = "https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.0/junit-jupiter-api-5.9.0.jar"
+    url = "https://maven-central.storage-download.googleapis.com/maven2/org/junit/jupiter/junit-jupiter-api/5.9.0/junit-jupiter-api-5.9.0.jar"
     filename = "junit-jupiter-api-5.9.0.jar"
 
     content = download_and_cache(url, filename)

@@ -136,7 +136,7 @@ class TestPackageDirectories < Minitest::Test
   def test_maven_jar_directory
     # Maven junit-jupiter-api 5.9.0 JAR extraction
     # Software Heritage: https://archive.softwareheritage.org/swh:1:dir:6bbdb8d5132401f3149fbfa6bf3a4de94216b170
-    url = "https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.0/junit-jupiter-api-5.9.0.jar"
+    url = "https://maven-central.storage-download.googleapis.com/maven2/org/junit/jupiter/junit-jupiter-api/5.9.0/junit-jupiter-api-5.9.0.jar"
     filename = "junit-jupiter-api-5.9.0.jar"
 
     jar = download_and_cache(url, filename)

@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      # The tag already exists on a tag push, so `rake release` never pushes one.
+      contents: read
+      # Lets the job request the OIDC token that RubyGems trusted publishing exchanges for a short-lived API key.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: false
+      - name: Install dependencies
+        run: bundle install
+        env:
+          BUNDLE_FROZEN: "true"
+      - name: Check the tag matches Swhid::VERSION
+        run: |
+          expected="v$(ruby -Ilib -e 'require "swhid/version"; print Swhid::VERSION')"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match lib/swhid/version.rb ($expected)"
+            exit 1
+          fi
+      - name: Run the default task
+        run: bundle exec rake
+      - name: Publish to RubyGems
+        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
